@@ -16,7 +16,7 @@
 | 長文(約1万トークン)の最初の文字まで、4本が生成中 | 約2.7 秒 |
 | 精度(手元の60問、思考 high) | 57/60 |
 
-解説記事: Qiita(公開後にここへリンク)
+解説記事: [12GBのGPU2枚でQwen4-35B-A3Bを1日で27%速くした(Qiita)](https://qiita.com/nakanokensetsu/items/afcb96a28d9b9cae0e8b)
 
 ## 中身
 
