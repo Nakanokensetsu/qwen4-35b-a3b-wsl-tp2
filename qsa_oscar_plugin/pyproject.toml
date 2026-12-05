@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qsa-oscar"
+version = "0.1.0"
+description = "OSCAR (turboquant_k*v*_oscar) KV cache for Qwen4Exp QSA layers on vLLM 0.34 (runtime overlay)"
+requires-python = ">=3.12"
+
+[project.entry-points."vllm.general_plugins"]
+qsa_oscar = "qsa_oscar:register"
+
+[tool.setuptools]
+packages = ["qsa_oscar"]

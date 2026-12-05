@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qwen4-s"
+version = "0.1.0+local"
+description = "Mirai Qwen4-35B-A3B S vLLM plugin (from trymirai/Qwen4-35B-A3B-S, Apache-2.0), with local TP=2 changes"
+requires-python = ">=3.10"
+
+[project.entry-points."vllm.general_plugins"]
+qwen4_s = "qwen4_s:register"
+
+[tool.setuptools]
+packages = ["qwen4_s"]
+
+[tool.setuptools.package-data]
+qwen4_s = ["kernels.cu"]

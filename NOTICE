@@ -1,0 +1,12 @@
+qwen4-35b-a3b-wsl-tp2
+Copyright 2026 Nakanokensetsu. Licensed under the Apache License, Version 2.0.
+
+This repository builds on the following works (all Apache-2.0):
+- Qwen4-35B-A3B by Qwen (https://huggingface.co/Qwen/Qwen4-35B-A3B)
+- Qwen4-35B-A3B-S and its vLLM plugin qwen4_s 0.1.0 by Mirai (https://huggingface.co/trymirai/Qwen4-35B-A3B-S).
+  qwen4_s_plugin/ starts from that plugin; local changes: TP=2 + expert parallelism, the hybrid quantization config,
+  SSD-backed n-gram table and token embedding, int8 tensor-core expert kernels, host shared-memory all-reduce,
+  early n-gram staging, fused GDN input projections.
+- Qwen4-35B-A3B-INT8-W8A16-GPTQ by halofx (https://huggingface.co/halofx/Qwen4-35B-A3B-INT8-W8A16-GPTQ)
+- vLLM (https://github.com/vllm-project/vllm)
+- qwen4_s_plugin/qwen4_s/ar_int8*.py and qsa_oscar_plugin/ come from the author's bonsai-27b-wsl-tp2 / bonsai-vllm work.
