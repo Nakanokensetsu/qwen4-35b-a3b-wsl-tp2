@@ -18,6 +18,22 @@
 
 解説記事: [12GBのGPU2枚でQwen4-35B-A3Bを1日で27%速くした(Qiita)](https://qiita.com/nakanokensetsu/items/afcb96a28d9b9cae0e8b)
 
+> **2026-12-06: 手元の本番では、Bonsai 2.5 27B(3値)に戻しました。**
+> 日本語の長い回答の約8割に、英単語や中国語寄りの字が混ざるためです(例:「本日threeつのお願いを」「設計strengthが出ません」)。
+> 業務文書・説明・日本史の8種類×8回=64本で数えた結果です。
+>
+> | 条件 | 崩れた本数 |
+> |---|---|
+> | この一式(運用の設定) | 52/64 |
+> | 公式の推奨サンプリング | 52/64 |
+> | 指示文で言語を指定 | 54/64 |
+> | `QWEN4_AR_INT8=0`(GPU間通信の int8 を切る) | 53/64 |
+> | 参考: Bonsai 2.5 27B(3値、同じ条件) | 20/64 |
+>
+> BF16 でも同じ混入が報告されているので([HF #45](https://huggingface.co/Qwen/Qwen4-35B-A3B/discussions/45)、[QwenLM/Qwen4 #15](https://github.com/QwenLM/Qwen4/issues/15))、この一式の量子化や高速化のせいではなく、モデルの癖と判断しています。
+> 速さはこちらが上です(生成1本 約123 vs 約92 tok/s)。
+> 詳しくは [Qwen4-35B-A3B を本番で2日使って27Bに戻した話(Qiita)](https://qiita.com/nakanokensetsu/items/fbfbefcd8e31c884c606)
+
 ## 中身
 
 | パス | 内容 |
